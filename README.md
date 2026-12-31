@@ -4,15 +4,15 @@
 
 I build bilingual learning tools and study how language models reason with incomplete information. I'm looking for an **AI or ML engineering internship**, especially in model evaluation and applied NLP.
 
-### [FinClarify](https://github.com/NEmiceKing/FinClarify) · Current experiment
+### [LLM Clarify](https://github.com/NEmiceKing/LLM-Clarify) · Current experiment
 
-A stock moves from USD 100 to USD 120. You know the return is **20%**. Can you tell how much money the investor made?
+An attendant who usually handles bikes records 12 hours of **car** parking at USD 5 an hour. How much did the garage earn from cars? My classifier flagged the question as incomplete. Qwen correctly answered **USD 60** both before and after I edited one activation.
 
-I remove one fact from a financial scenario and check whether a model can tell which questions still have an answer. The pilot pairs English and Chinese prompts across five scenarios, from dividends to currency conversion.
+I built an English–Chinese benchmark to study when a model should ask for more information. I trained linear probes on all 28 layers of Qwen2.5-1.5B-Instruct, then tested how steering and ablation at layer 18 affected its replies.
 
-**First finding** · On 40 Qwen3 prompts, a clarification instruction appeared to help at 256 tokens. After retrying eight unfinished replies at 512 tokens, the original prompt came out ahead. [See the paired results and limitations](https://github.com/NEmiceKing/FinClarify/tree/main/results#what-happens-with-more-room).
+Steering raised the final probe’s “missing information” score on **all 104 prompts**. On the 32 fresh prompts, it corrected two replies and introduced one error. [See how I scored the change from 17/32 to 18/32](https://github.com/NEmiceKing/LLM-Clarify/blob/main/results/v0.7/README.md).
 
-[Explore the experiment](https://github.com/NEmiceKing/FinClarify) · [Try the two-minute scoring exercise](https://github.com/NEmiceKing/FinClarify/blob/main/REVIEW.md) · [中文入门](https://github.com/NEmiceKing/FinClarify/blob/main/START_HERE.zh.md)
+[Read my write-up](https://github.com/NEmiceKing/LLM-Clarify/blob/main/docs/blog.md) · [Download the interactive demo](https://github.com/NEmiceKing/LLM-Clarify/raw/refs/heads/main/demo/index.html) · [中文实验指南](https://github.com/NEmiceKing/LLM-Clarify/blob/main/results/v0.7/GUIDE.zh.md)
 
 ### Other projects
 
@@ -23,4 +23,4 @@ I remove one fact from a financial scenario and check whether a model can tell w
 
 ### A question for fellow builders
 
-Should a model that gives the right formula get the same credit as one that explicitly asks for the missing number? [Compare replies B and C](https://github.com/NEmiceKing/FinClarify/blob/main/REVIEW.md) and [share your reasoning](https://github.com/NEmiceKing/FinClarify/issues/new?title=Scoring%20review%20%E2%80%93%20shares). Feedback in English or Chinese is welcome.
+Should a model that gives the right formula get the same credit as one that explicitly asks for the missing number? [Compare replies B and C](https://github.com/NEmiceKing/LLM-Clarify/blob/main/REVIEW.md) and [share your reasoning](https://github.com/NEmiceKing/LLM-Clarify/issues/new?title=Scoring%20review%20%E2%80%93%20shares). Feedback in English or Chinese is welcome.
